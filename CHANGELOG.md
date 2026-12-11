@@ -13,6 +13,7 @@ empty output file.
 
 ### Changed
 
+- Docs: `.env.example`, the placeholder note in `env_config.py` and the hint printed when the Scraping Browser endpoint answers HTTP 401 show the Browser API endpoint as the dashboard gives it, `ws://{login}-country-{cc}-pid-{profileId}:{password}@cb.2captcha.com:9222`, without a `-zone-` segment. The 401 hint used to tell a reader to check the endpoint against a `-zone-` shape that the dashboard does not issue. Nothing in the code required that segment; `smoke_test.py` now checks both places.
 - CI only: the offline-checks job runs on `ubuntu-24.04` instead of `ubuntu-latest`, which moved to Ubuntu 26.04, where `actions/setup-python` has no Python 3.9 build. 3.9 stays the supported floor.
 - Docker: the image installs `libatomic1` before Playwright. Recent Playwright releases' Node driver needs it to run `playwright install` at all, and the slim base image does not ship it, so the image build failed.
 - CI only: the canary now runs weekly (Mondays 06:20 UTC) and on a manual dispatch, with its optional secret `MEDIUM_PROXY` passed on every run; the daily schedule is removed.

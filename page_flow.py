@@ -355,8 +355,8 @@ def cdp_connect_advice(error_text: str) -> str:
                 "expired, revoked or mistyped. How long a profile's login "
                 "lasts has not been measured as a fixed figure, so fetch "
                 "current ones from the 2Captcha dashboard and check the "
-                "`ws://{login}-zone-scraping_browser-country-xx-pid-{id}:"
-                "{password}@cb.2captcha.com:9222` shape. This is not "
+                "`ws://{login}-country-xx-pid-{id}:{password}@cb.2captcha.com:9222` "
+                "shape the dashboard gives. This is not "
                 "`profile_locked`, and another pid will not help.")
     if "profile_locked" in text or re.search(r"\b500\b", text):
         return ("A Scraping Browser profile allows ONE live connection, so "

@@ -1446,6 +1446,13 @@ def test_env_config():
                 set(env_config.ENV_KEYS) <= documented)
     ok &= check("every .env.example name is read by the code",
                 documented <= set(env_config.ENV_KEYS))
+    # The Browser API endpoint as the dashboard gives it: no -zone- segment.
+    cdp_line = re.search(r"^MEDIUM_CDP_ENDPOINT=(.*)$", example, re.M).group(1)
+    ok &= check(".env.example shows the Browser API endpoint as the dashboard "
+                "gives it (no -zone-)",
+                "-zone-" not in cdp_line and re.fullmatch(
+                    r"ws://\{login\}-country-[a-z]{2}-pid-\{profileId\}:"
+                    r"\{password\}@cb\.2captcha\.com:9222", cdp_line) is not None)
 
     group("A COPIED .env.example must read as unset")
     # `cp .env.example .env` followed by a run used to connect with the
@@ -1672,6 +1679,12 @@ def test_cdp_connect_failure_names_its_cause():
                 "refused the credentials" not in advice("connect to host:14019 failed"))
     ok &= check("the advice never carries a secret",
                 all(secret not in advice(t) for t in (unauthorized, endpoint)))
+    # The dashboard gives the endpoint as LOGIN-country-xx-pid-ID, with no
+    # -zone- segment; a 401 hint that showed a -zone- shape sent a reader
+    # with a correct endpoint to "fix" it into one the dashboard never issues.
+    ok &= check("the 401 hint shows the dashboard's endpoint shape, no -zone-",
+                "-zone-" not in advice(unauthorized)
+                and "ws://{login}-country-xx-pid-{id}:{password}@" in advice(unauthorized))
 
     # Through each engine that CAN connect remotely: the message that
     # reaches the log names the cause, and carries no password.
